@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WhatsApp Promotion System: Proposal</title>
+<meta name="description" content="Proposal: two solutions for sending WhatsApp promotions to 3,000 to 5,000 customers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#e9f0eb;
+  --paper:#fff;
+  --ink:#12261c;
+  --soft:#4d6257;
+  --rule:#d3dfd7;
+  --green:#12804a;      /* accent, headings, ticks */
+  --green-dark:#0b5a33;
+  --tint:#e6f4ec;       /* light green fill */
+  --chat:#d9f7c9;       /* outgoing message bubble in samples */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--green) var(--ground)}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Sofia Sans",system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;
+  font-variant-numeric:tabular-nums;padding:1rem .6rem 2rem;
+}
+::selection{background:var(--green);color:#fff}
+a{color:var(--green-dark);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+.page{
+  max-width:50rem;margin:0 auto 1.2rem;background:var(--paper);
+  padding:clamp(1.4rem,5vw,3rem);border-top:6px solid var(--green);
+  box-shadow:0 8px 20px -12px rgb(18 38 28 / .35);
+}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,5vw,2.1rem);font-weight:800;color:var(--green-dark)}
+h3{font-size:1.3rem;font-weight:800;margin-top:1.8rem}
+p{margin:.7rem 0 0;max-width:66ch}
+.lead{font-size:1.15rem}
+.fine{font-size:.9rem;color:var(--soft)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.pack{border:1.5px solid var(--rule);padding:1.1rem 1.1rem 1.2rem}
+a.pack{display:block;color:inherit;text-decoration:none}
+a.pack:hover{border-color:var(--green)}
+.pack.b{background:var(--tint)}
+.pack.b:not(:hover){border-color:#b9dcc7}
+.pack h2{margin:0;font-size:1.35rem}
+.pack p{margin-top:.35rem}
+
+ul.hl{list-style:none;margin:1rem 0 0;padding:0}
+ul.hl li{position:relative;padding:.5rem 0 .5rem 2rem;border-bottom:1px solid var(--rule)}
+ul.hl li:last-child{border-bottom:0}
+ul.hl svg{position:absolute;left:0;top:.62rem;width:1.25rem;height:1.25rem;color:var(--green)}
+ul.hl.compact li{padding-top:.3rem;padding-bottom:.3rem;border:0}
+ul.hl.compact svg{top:.42rem}
+ol.steps{margin:.8rem 0 0;padding-left:1.3rem}
+ol.steps li{padding:.3rem 0 .3rem .3rem}
+ol.steps li::marker{font-weight:800;color:var(--green)}
+
+.index{list-style:none;margin:.8rem 0 0;padding:0}
+.index a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.index a:hover{color:var(--green-dark)}
+.index span:last-child{font-weight:800;color:var(--green)}
+
+table{width:100%;border-collapse:collapse;margin-top:1.1rem}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{background:var(--green-dark);color:#fff;font-weight:600;font-size:.95rem;border-bottom:0}
+td.c,th.c{text-align:center;width:6.6rem}
+td.p,th.p{width:7.2rem;white-space:nowrap}
+td svg{width:1.25rem;height:1.25rem;color:var(--green);vertical-align:-.25rem}
+td .no{color:var(--soft)}
+.b2{background:var(--tint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.foot{margin-top:2.2rem;padding-top:.7rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft)}
+
+/* ---------- sample screens ---------- */
+figure{margin:1.4rem 0 0}
+figcaption{font-size:.9rem;color:var(--soft);margin-top:.5rem}
+.win{container-type:inline-size;border:1.5px solid #b7c6bc;border-radius:8px;overflow:hidden;background:#f4f7f5;box-shadow:0 6px 16px -10px rgb(18 38 28 / .4)}
+.ui{font-size:clamp(9.5px,1.5cqw,12.5px);line-height:1.4;color:#1c2b23}
+.bar{display:flex;align-items:center;gap:.8em;padding:.7em 1em;background:var(--green-dark);color:#fff;font-weight:600}
+.bar .dot{width:.75em;height:.75em;border-radius:50%;background:#ffffff55}
+.bar .nav{margin-left:auto;display:flex;gap:1.4em;font-weight:400;opacity:.9}
+.bar .nav b{font-weight:800;border-bottom:2px solid #fff}
+.ui .lbl{font-size:.85em;color:#5a6d62;font-weight:600;margin:1em 0 .3em}
+.ui .lbl:first-child{margin-top:0}
+.ui .in{background:#fff;border:1px solid #c5d2c9;border-radius:4px;padding:.55em .7em}
+.ui .btn{display:inline-block;background:var(--green);color:#fff;font-weight:800;border-radius:4px;padding:.65em 1.1em;margin-top:1.1em}
+.ui .tag{display:inline-block;font-style:normal;font-size:.8em;font-weight:800;border-radius:3px;padding:.1em .5em;background:var(--tint);color:var(--green-dark);border:1px solid #b9dcc7}
+.ui .tag.w{background:#fff3d6;color:#7a5200;border-color:#ecd49a}
+.ui .tag.g{background:#eef0ef;color:#4a5a51;border-color:#d0d8d3}
+
+/* demo videos; four stills replace each one in print */
+.demo,.stills img{display:block;width:100%;height:auto;border:1.5px solid #b7c6bc;border-radius:8px}
+.stills{display:none}
+
+/* sample screen: assistant settings */
+.ai{background:#fff;padding:1.3em 1.4em}
+.ai table{margin-top:.3em;font-size:1em}
+.ai th,.ai td{padding:.5em .7em;border-bottom:1px solid #e3e8e5}
+.ai thead th{background:#eef3ef;color:#3a4c42;font-size:.9em}
+.sw{display:inline-block;width:2.3em;height:1.25em;border-radius:1em;background:var(--green);position:relative;vertical-align:middle;flex:none}
+.sw::after{content:"";position:absolute;right:.15em;top:.15em;width:.95em;height:.95em;border-radius:50%;background:#fff}
+.sw.off{background:#b9c5bd} .sw.off::after{right:auto;left:.15em}
+.ai .rule{display:flex;align-items:center;gap:.7em;padding:.45em 0;border-bottom:1px solid #e3e8e5}
+
+@container (max-width:520px){
+  .ui{font-size:12px}
+  .bar .nav{display:none}
+}
+@media (max-width:34rem){
+  .two{grid-template-columns:1fr}
+  td.c,th.c{width:3.4rem} td.p,th.p{width:5.6rem}
+  th,td{padding:.55rem .45rem}
+}
+
+@page{size:A4;margin:0}
+@media print{
+  html{font-size:11.5pt}
+  body{background:none;padding:0}
+  .page{
+    max-width:none;margin:0;box-shadow:none;width:210mm;height:297mm;overflow:hidden;
+    padding:16mm 17mm 12mm;break-after:page;display:flex;flex-direction:column;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .page:last-of-type{break-after:auto}
+  .foot{margin-top:auto}
+  .win{box-shadow:none}
+  .demo{display:none}
+  .stills{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.500" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+
+<!-- 1 -->
+<section class="page">
+  <h1>WhatsApp Promotion System</h1>
+  <p class="lead">Proposal: two solutions for sending promotions to your customers on WhatsApp.</p>
+  <div class="two">
+    <a class="pack" href="#p2">
+      <h2>Solution 1: Blast Dashboard</h2>
+      <p>One screen to send WhatsApp promotions to your whole customer list.</p>
+      <ul class="hl compact">
+        <li><svg><use href="#ok"/></svg>Send to all customers at once</li>
+        <li><svg><use href="#ok"/></svg>Send now or schedule</li>
+        <li><svg><use href="#ok"/></svg>Delivery and read report</li>
+      </ul>
+    </a>
+    <a class="pack b" href="#p3">
+      <h2>Solution 2: Full CRM with AI</h2>
+      <p>Everything in Solution 1, plus a team inbox and an AI assistant for product questions.</p>
+      <ul class="hl compact">
+        <li><svg><use href="#ok"/></svg>Shared inbox for all staff</li>
+        <li><svg><use href="#ok"/></svg>AI auto-reply on products</li>
+        <li><svg><use href="#ok"/></svg>Customer records and labels</li>
+      </ul>
+    </a>
+  </div>
+  <h3>Index</h3>
+  <ul class="index">
+    <li><a href="#p2"><span>Solution 1: Blast Dashboard</span><span>2</span></a></li>
+    <li><a href="#p3"><span>Solution 2: Full CRM with AI</span><span>3</span></a></li>
+    <li><a href="#p5"><span>Comparison</span><span>5</span></a></li>
+    <li><a href="#p6"><span>Setup</span><span>6</span></a></li>
+    <li><a href="#p7"><span>Pricing</span><span>7</span></a></li>
+  </ul>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>1 / 7</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page" id="p2">
+  <h2>Solution 1: Blast Dashboard</h2>
+  <h3>Features</h3>
+  <ul class="hl">
+    <li><svg><use href="#ok"/></svg><strong>Customer list import.</strong> Your 3,000 to 5,000 numbers are loaded in from Excel or your current system.</li>
+    <li><svg><use href="#ok"/></svg><strong>Bulk send.</strong> One promotion to all customers: text, picture and a button.</li>
+    <li><svg><use href="#ok"/></svg><strong>Schedule.</strong> Send now, or set a date and time.</li>
+    <li><svg><use href="#ok"/></svg><strong>Report.</strong> Sent, delivered, read and replied counts for each promotion.</li>
+    <li><svg><use href="#ok"/></svg><strong>Opt-out.</strong> Customers who reply “Stop” are removed from future promotions.</li>
+    <li><svg><use href="#ok"/></svg><strong>Official WhatsApp Business service.</strong> Bulk sending is done the way WhatsApp allows.</li>
+  </ul>
+  <figure>
+    <video class="demo" src="blast-demo.mp4" poster="blast-1.jpg" width="1200" height="900" autoplay muted loop playsinline controls aria-label="Demo: write a promotion, press send, customers receive it on WhatsApp, then see the report"></video>
+    <div class="stills">
+      <img src="blast-1.jpg" width="900" height="675" alt="Step 1: write the promotion">
+      <img src="blast-2.jpg" width="900" height="675" alt="Step 2: press send">
+      <img src="blast-3.jpg" width="900" height="675" alt="Step 3: customers get it on WhatsApp">
+      <img src="blast-4.jpg" width="900" height="675" alt="Step 4: see the results">
+    </div>
+    <figcaption>Demo: sending a promotion. Illustration with sample data. Final design may differ.</figcaption>
+  </figure>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page" id="p3">
+  <h2>Solution 2: Full CRM with AI</h2>
+  <h3>Features</h3>
+  <ul class="hl">
+    <li><svg><use href="#ok"/></svg><strong>All Solution 1 features.</strong> The same promotion dashboard and reports.</li>
+    <li><svg><use href="#ok"/></svg><strong>Shared team inbox.</strong> All WhatsApp replies in one place. Each staff member has a login, on one shop number.</li>
+    <li><svg><use href="#ok"/></svg><strong>AI auto-reply.</strong> An AI assistant answers product questions from your price list and product details, day and night.</li>
+    <li><svg><use href="#ok"/></svg><strong>Handover to staff.</strong> When the AI cannot answer, the chat goes to your staff with the full history.</li>
+    <li><svg><use href="#ok"/></svg><strong>Customer records.</strong> Past chats, notes and labels for every customer.</li>
+    <li><svg><use href="#ok"/></svg><strong>Targeted promotions.</strong> Send to a labelled group, for example “bought before”.</li>
+    <li><svg><use href="#ok"/></svg><strong>Assignment.</strong> Chats can be assigned to a staff member, and marked as done.</li>
+    <li><svg><use href="#ok"/></svg><strong>Customisation.</strong> The system can be adjusted to how your business works.</li>
+  </ul>
+  <p><strong>WhatsApp is included.</strong> Shopee, Facebook and other platforms can be added. Each platform has its own fee.</p>
+  <figure>
+    <div class="win"><div class="ui">
+      <div class="bar"><span class="dot"></span>Your Shop · AI assistant<span class="nav"><span>Inbox</span><span>Promotions</span><b>AI assistant</b></span></div>
+      <div class="ai">
+        <div class="lbl">Products the assistant can answer about</div>
+        <table>
+          <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>AI answers</th></tr></thead>
+          <tbody>
+            <tr><td>Sample product A</td><td>RM 59.00</td><td>In stock</td><td><span class="sw"></span></td></tr>
+            <tr><td>Sample product B</td><td>RM 129.00</td><td>In stock</td><td><span class="sw"></span></td></tr>
+            <tr><td>Sample product C</td><td>RM 89.00</td><td>Out of stock</td><td><span class="sw off"></span></td></tr>
+          </tbody>
+        </table>
+        <div class="lbl">Pass the chat to staff when</div>
+        <div class="rule"><span class="sw"></span>The assistant does not know the answer</div>
+        <div class="rule"><span class="sw"></span>The customer asks for a discount or makes a complaint</div>
+        <div class="rule"><span class="sw"></span>The customer asks for a person</div>
+      </div>
+    </div></div>
+    <figcaption>Sample screen: AI assistant setup. Illustration with sample data. Final design may differ.</figcaption>
+  </figure>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <h2>Solution 2: the team inbox</h2>
+  <p class="lead">Customer replies arrive in one inbox. The AI assistant answers first. Staff take over when needed.</p>
+  <figure>
+    <video class="demo" src="crm-demo.mp4" poster="crm-4.jpg" width="1200" height="900" autoplay muted loop playsinline controls aria-label="Demo: a customer replies to a promotion and the AI assistant answers about the product, delivery and total price"></video>
+    <div class="stills">
+      <img src="crm-1.jpg" width="900" height="675" alt="Step 1: a customer replies">
+      <img src="crm-2.jpg" width="900" height="675" alt="Step 2: AI answers about the product">
+      <img src="crm-3.jpg" width="900" height="675" alt="Step 3: AI answers about delivery">
+      <img src="crm-4.jpg" width="900" height="675" alt="Step 4: AI answers every chat, day and night">
+    </div>
+    <figcaption>Demo: the AI assistant answers customer chats. Illustration with sample data. Final design may differ.</figcaption>
+  </figure>
+  <h3>How a reply is handled</h3>
+  <ol class="steps">
+    <li>A customer replies to a promotion, or sends a new message.</li>
+    <li>The AI assistant answers product questions from your price list and product details.</li>
+    <li>If the assistant cannot answer, it passes the chat to your staff.</li>
+    <li>Staff reply from the inbox. The chat is saved in the customer record.</li>
+  </ol>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page" id="p5">
+  <h2>Comparison</h2>
+  <table>
+    <thead><tr><th>Feature</th><th class="c">Solution 1</th><th class="c">Solution 2</th></tr></thead>
+    <tbody>
+      <tr><td>Send promotions to 3,000 to 5,000 customers</td><td class="c"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Text, picture and button in one message</td><td class="c"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Send now or schedule</td><td class="c"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Sent, delivered, read and replied report</td><td class="c"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Opt-out (“Stop”) handling</td><td class="c"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Shared team inbox</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>AI auto-reply for product questions</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Handover from AI to staff</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Customer records, notes and labels</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Promotions to a labelled group</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Staff logins and chat assignment</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Customisation for your business</td><td class="c"><span class="no">No</span></td><td class="c b2"><svg><use href="#ok"/></svg><span class="sr">Yes</span></td></tr>
+      <tr><td>Connection to Shopee, Facebook or other platforms</td><td class="c"><span class="no">No</span></td><td class="c b2">Extra fee</td></tr>
+    </tbody>
+  </table>
+  <h3>Platforms covered</h3>
+  <p>Both solutions include WhatsApp only. Solution 2 can connect to other platforms, with a separate fee for each one.</p>
+  <h3>Upgrade path</h3>
+  <p>Solution 1 can be upgraded to Solution 2 later. The WhatsApp number, the customer list and the approved messages are kept.</p>
+  <h3>Customer replies in Solution 1</h3>
+  <p>Replies from customers are answered by you or your staff.</p>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page" id="p6">
+  <h2>Setup</h2>
+  <p class="lead">Both solutions use WhatsApp’s official business service. I handle the registration and setup.</p>
+  <h3>What I need from you</h3>
+  <ul class="hl">
+    <li><svg><use href="#ok"/></svg><strong>Customer list.</strong> Excel, or an export from the system you use now.</li>
+    <li><svg><use href="#ok"/></svg><strong>Business registration details.</strong> WhatsApp checks that the business is real.</li>
+    <li><svg><use href="#ok"/></svg><strong>One phone number for the shop.</strong> A new number, or the one you use today.</li>
+    <li><svg><use href="#ok"/></svg><strong>Solution 2 only: price list, product details and delivery fees.</strong> The AI assistant answers from these.</li>
+  </ul>
+  <h3>WhatsApp rules to know</h3>
+  <ul class="hl">
+    <li><svg><use href="#ok"/></svg><strong>Consent.</strong> Promotions go to customers who gave you their number and expect to hear from you.</li>
+    <li><svg><use href="#ok"/></svg><strong>Message approval.</strong> WhatsApp approves each promotion before it is sent. I submit it for you.</li>
+    <li><svg><use href="#ok"/></svg><strong>Daily limit.</strong> A new number starts with a lower daily sending limit. The limit rises as customers receive your messages well. The first promotions are planned around it.</li>
+  </ul>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page" id="p7">
+  <h2>Pricing</h2>
+  <p class="lead">One development fee, one monthly fee. WhatsApp’s own message fee is separate.</p>
+  <table>
+    <thead><tr><th>Item</th><th class="p">Solution 1</th><th class="p">Solution 2</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Development</strong>, paid once</td><td class="p">RM 5,000</td><td class="p b2">RM 40,000</td></tr>
+      <tr><td><strong>Maintenance</strong>, monthly</td><td class="p">RM 500</td><td class="p b2">RM 500</td></tr>
+      <tr><td><strong>Active contact fee</strong>, monthly. First 1,000 included, then RM&nbsp;30 per extra 100. Counts customers who chat with you that month, not those who only receive a promotion.</td><td class="p"><span class="no">None</span></td><td class="p b2">RM 30</td></tr>
+      <tr><td><strong>Other platforms</strong>, such as Shopee or Facebook. Separate fee for each platform.</td><td class="p"><span class="no">No</span></td><td class="p b2">On request</td></tr>
+    </tbody>
+  </table>
+  <h3>Development payment</h3>
+  <table>
+    <thead><tr><th>When</th><th class="p">Solution 1</th><th class="p">Solution 2</th></tr></thead>
+    <tbody>
+      <tr><td>40% to start</td><td class="p">RM 2,000</td><td class="p b2">RM 16,000</td></tr>
+      <tr><td>40% when the system is ready for you to test</td><td class="p">RM 2,000</td><td class="p b2">RM 16,000</td></tr>
+      <tr><td>20% at launch</td><td class="p">RM 1,000</td><td class="p b2">RM 8,000</td></tr>
+    </tbody>
+  </table>
+  <h3>The WhatsApp fee</h3>
+  <p>WhatsApp charges for every promotion delivered. This fee goes to Meta, its owner.</p>
+  <table>
+    <thead><tr><th>One promotion sent to</th><th class="p">About</th></tr></thead>
+    <tbody>
+      <tr><td>3,000 customers</td><td class="p">RM 1,050</td></tr>
+      <tr><td>5,000 customers</td><td class="p">RM 1,750</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Replies sent from the system</strong>, by staff or by the AI assistant: the first 1,000 each month are free. After that, WhatsApp charges about RM 0.06 for each reply.</p>
+  <p class="fine">Estimates, at about RM 0.35 for each promotion message to a Malaysian number. Meta can change its rates. I will confirm the exact rates before you sign.</p>
+  <div class="foot"><span>WhatsApp Promotion System · Proposal</span><span>7 / 7</span></div>
+</section>
+
+</main>
+</body>
+</html>
