@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#e9f0eb;
+  --ground:#a9cdb8;
   --paper:#fff;
   --ink:#12261c;
   --soft:#4d6257;
@@ -122,10 +122,30 @@ figcaption{font-size:.9rem;color:var(--soft);margin-top:.5rem}
   th,td{padding:.55rem .45rem}
 }
 
+/* falling snow: sits behind the pages, so it shows only at the sides */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:calc(-1*var(--t)) -20px 0}
+body::before{--t:220px;background:radial-gradient(circle at 42px 105px,#fff 1.5px,transparent 2.5px),
+    radial-gradient(circle at 22px 214px,#fff 1.9px,transparent 2.9px),
+    radial-gradient(circle at 97px 153px,#fff 1.7px,transparent 2.7px),
+    radial-gradient(circle at 133px 58px,#fff 1.3px,transparent 2.3px),
+    radial-gradient(circle at 115px 111px,#fff 1.2px,transparent 2.2px),
+    radial-gradient(circle at 27px 145px,#fff 1.3px,transparent 2.3px),
+    radial-gradient(circle at 215px 148px,#fff 1.6px,transparent 2.6px);background-size:220px 220px;opacity:.85;animation:fall 16s linear infinite,sway 5s ease-in-out infinite alternate}
+body::after{--t:340px;background:radial-gradient(circle at 120px 328px,#fff 3.2px,transparent 4.2px),
+    radial-gradient(circle at 37px 301px,#fff 4.1px,transparent 5.1px),
+    radial-gradient(circle at 31px 119px,#fff 4.1px,transparent 5.1px),
+    radial-gradient(circle at 74px 154px,#fff 3.1px,transparent 4.1px),
+    radial-gradient(circle at 282px 66px,#fff 3.8px,transparent 4.8px),
+    radial-gradient(circle at 292px 98px,#fff 4.0px,transparent 5.0px);background-size:340px 340px;animation:fall 14s linear infinite,sway 7s ease-in-out infinite alternate-reverse}
+@keyframes fall{to{translate:0 var(--t)}}
+@keyframes sway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
 @page{size:A4;margin:0}
 @media print{
   html{font-size:11.5pt}
   body{background:none;padding:0}
+  body::before,body::after{display:none}
   .page{
     max-width:none;margin:0;box-shadow:none;width:210mm;height:297mm;overflow:hidden;
     padding:16mm 17mm 12mm;break-after:page;display:flex;flex-direction:column;
